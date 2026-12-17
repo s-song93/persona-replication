@@ -386,9 +386,15 @@ python scripts/report_numbers.py mech $TWIN_RESULTS_DIR/runs/ablate_{mean_27b,pa
 
 ### 7.4 Mechanism: accuracy by persona
 
-Accuracy with the person's own persona, no persona, a random stranger's and a contrasting one is in
-`$TWIN_RESULTS_DIR/runs/observe_<model>/mech/conditions.csv`. The selected layers and experts are in `candidates.csv` in the
-same folder. For the 35B-A3B block patching, they are in `ablate_patch_35b_a3b/mech/candidates.csv`.
+This prints accuracy with the person's own persona, a random stranger's, a contrasting one and none, with the paired
+differences between them:
+
+```bash
+python scripts/report_numbers.py persona $TWIN_RESULTS_DIR/runs/observe_{27b,35b_a3b}
+```
+
+The selected layers and experts are in
+`$TWIN_RESULTS_DIR/runs/observe_<model>/mech/candidates.csv`. For the 35B-A3B block patching, they are in `ablate_patch_35b_a3b/mech/candidates.csv`.
 
 ### 7.5 Save your results
 

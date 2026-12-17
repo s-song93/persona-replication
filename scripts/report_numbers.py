@@ -3,12 +3,16 @@
 
     python scripts/report_numbers.py baselines
     python scripts/report_numbers.py accuracy $TWIN_RESULTS_DIR/summary/predict_9b [...]
+    python scripts/report_numbers.py persona $TWIN_RESULTS_DIR/runs/observe_27b [...]
     python scripts/report_numbers.py mech $TWIN_RESULTS_DIR/runs/ablate_patch_27b [...]
 
 baselines  accuracy of GPT-4.1-mini (released answers), the median of the other participants, another
            participant's answer, random answers, and human test-retest. Needs only the dataset.
 accuracy   mean accuracy per condition, and the paired differences "full minus none" and "full minus
            demographics" with 95 % confidence intervals. Takes folders written by score_run.py.
+persona    accuracy in the single-question tests with the own persona, a random stranger's, a contrasting
+           one and none, per task and on average, and the average differences with paired 95 %
+           confidence intervals. Takes observation run folders.
 mech       share of no-persona answers and gap closed, for the selected components and the control sets
            (mean, with the lowest and highest set in brackets). Takes ablation run folders; the
            observation run they used must be in the same runs/ folder.
@@ -69,6 +73,28 @@ def accuracy(folders) -> None:
             print(f"   full minus {other:13s}", mean_ci((acc["full"] - acc[other]).dropna()))
 
 
+PERSONAS = {"own": "own", "random": "stranger", "contrast": "contrast", "none": "none"}      # condition -> label
+PERSONA_DIFFERENCES = (("own", "random"), ("own", "none"), ("random", "none"), ("own", "contrast"))
+
+
+def persona_table(folder: Path):
+    """(accuracy per task and on average, accuracy per person) by persona, for one observation run."""
+    records = pd.read_csv(folder / "mech" / "records.csv")
+    people = records.pivot_table(index="pid", columns="condition", values="accuracy")[list(PERSONAS)]
+    table = records.pivot_table(index="task", columns="condition", values="accuracy")[list(PERSONAS)]
+    table.loc["average"] = people.mean()
+    return table, people
+
+
+def persona(folders) -> None:
+    for folder in folders:
+        table, people = persona_table(folder)
+        print(f"{folder.name}: {len(people)} people")
+        print(table.rename(columns=PERSONAS).rename_axis(index=None, columns=None).to_string(float_format="{:.3f}".format))
+        for a, b in PERSONA_DIFFERENCES:
+            print(f"   {PERSONAS[a] + ' minus ' + PERSONAS[b]:22s}", mean_ci(people[a] - people[b]))
+
+
 def mech_table(folder: Path):
     """(share of no-persona answers without intervention, table of per-set values) for one ablation run."""
     from twin import runconfig
@@ -103,7 +129,7 @@ def mech(folders) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("table", choices=["baselines", "accuracy", "mech"])
+    ap.add_argument("table", choices=["baselines", "accuracy", "persona", "mech"])
     ap.add_argument("folders", nargs="*", type=Path)
     args = ap.parse_args()
     if args.table == "baselines":
@@ -111,7 +137,7 @@ def main() -> int:
         return 0
     if not args.folders:
         ap.error(f"{args.table} needs at least one folder")
-    {"accuracy": accuracy, "mech": mech}[args.table](args.folders)
+    {"accuracy": accuracy, "persona": persona, "mech": mech}[args.table](args.folders)
     return 0
 
 

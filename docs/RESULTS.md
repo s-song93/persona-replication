@@ -111,10 +111,25 @@ shows no such drop, so it is probably chance.
 
 ### Accuracy by persona
 
-| Model | Own persona | Random stranger's | Contrasting | None |
-|---|---|---|---|---|
-| 27B | 0.687 | 0.687 | 0.656 | 0.609 |
-| 35B-A3B | 0.663 | 0.665 | 0.646 | 0.651 |
+*Own*: the person's own persona. *Stranger*: that of a randomly selected participant. *Contrast*: that of a participant who
+gave a substantially different answer. *None*: no persona.
+
+| Task | 27B: own | 27B: stranger | 27B: contrast | 27B: none | 35B-A3B: own | 35B-A3B: stranger | 35B-A3B: contrast | 35B-A3B: none |
+|---|---|---|---|---|---|---|---|---|
+| Allais | 0.613 | 0.653 | 0.533 | 0.647 | 0.593 | 0.653 | 0.580 | 0.553 |
+| denominator neglect | 0.647 | 0.613 | 0.593 | 0.360 | 0.400 | 0.380 | 0.413 | 0.640 |
+| framing | 0.664 | 0.664 | 0.643 | 0.497 | 0.660 | 0.648 | 0.647 | 0.555 |
+| less is more | 0.640 | 0.648 | 0.638 | 0.623 | 0.725 | 0.712 | 0.678 | 0.562 |
+| myside | 0.700 | 0.683 | 0.673 | 0.671 | 0.749 | 0.747 | 0.696 | 0.736 |
+| outcome bias | 0.857 | 0.859 | 0.857 | 0.858 | 0.851 | 0.851 | 0.863 | 0.858 |
+| **average** | 0.687 | 0.687 | 0.656 | 0.609 | 0.663 | 0.665 | 0.646 | 0.651 |
+
+| Average difference [95% CI] | 27B | 35B-A3B |
+|---|---|---|
+| Own minus stranger | 0.000 [-0.020, +0.020] | -0.002 [-0.023, +0.019] |
+| Own minus none | +0.077 [+0.047, +0.108] | +0.013 [-0.018, +0.043] |
+| Stranger minus none | +0.077 [+0.047, +0.108] | +0.015 [-0.016, +0.046] |
+| Own minus contrast | +0.030 [+0.011, +0.050] | +0.017 [-0.003, +0.037] |
 
 ### Interventions
 
