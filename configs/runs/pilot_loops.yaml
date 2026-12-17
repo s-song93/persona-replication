@@ -1,0 +1,19 @@
+# Follow-up to the decoding pilot: 9B thinking hit the 24,000-token cap on the first attempt for 38 % of
+# personas (full persona) and answered only after a repair prompt for 14 %. The cut-off text was
+# kept for 16 records over the three conditions, and all 16 are repetition loops. Same 50 personas
+# and prompt as the pilot, full persona only, two candidate fixes; run on 9B.
+#   budget16k: pilot sampling plus vLLM's thinking budget, which forces the thinking block closed
+#              after 16,384 tokens (exceeded by 1 of 145 first-try responses in the 27B pilot
+#              and by 3 of 103 in the 9B pilot).
+#   card:      the Qwen3.5 card's general-task thinking settings (T=1.0, presence penalty 1.5),
+#              which it recommends against endless repetition.
+name: pilot_loops
+conditions: [full]
+decodings:
+  - {preset: thinking_t06, name: budget16k, extra_body: {thinking_token_budget: 16384}}
+  - {preset: thinking, name: card}      # this setting became the `thinking` preset
+personas: {select: random, n: 50, seed: 20261119}
+question_ids: null
+include_reasoning: false
+max_attempts: 2
+repair: true

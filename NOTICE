@@ -1,0 +1,20 @@
+persona-replication
+Copyright 2026 the author of persona-replication (GitHub: s-song93)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project includes code adapted from Digital-Twin-Simulation
+(https://github.com/tianyipeng-lab/Digital-Twin-Simulation), licensed under the
+Apache License, Version 2.0. The adapted parts, all of them changed for this
+project, are:
+
+- src/twin/data.py     the code that turns persona JSON into text
+                       (from text_simulation/convert_persona_to_text.py)
+- src/twin/prompts.py  the system prompt, the prompt template and the format
+                       instructions (from text_simulation/)
+- src/twin/score.py    the accuracy scorer
+                       (from evaluation/mad_accuracy_evaluation.py)
+
+The Twin-2K-500 dataset is not part of this repository. It is distributed by its
+authors under CC BY 4.0:
+https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500

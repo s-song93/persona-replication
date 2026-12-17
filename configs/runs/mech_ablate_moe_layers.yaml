@@ -1,0 +1,20 @@
+# Experiment 3 (mechanism), step 2: activation patching for the MoE model (35B-A3B). The same procedure as the 27B
+# activation patching (mech_ablate_none.yaml), on whole MoE blocks of 35B-A3B. The select
+# stage ranks layers by the own-minus-no-persona direct-logit contribution of their MoE block
+# (cross-fitted over the two persona folds, controls of the same layer type in the same third
+# of the network); the chosen blocks get their output for the same question without a
+# persona, at the question and answer tokens. Reads the observation run:
+#   submit.py --model configs/models/35b_a3b.yaml --run configs/runs/mech_ablate_moe_layers.yaml \
+#     --set run.mech.observe_run=<mech_observe run name>
+name: mech_ablate_moe_layers
+sbatch: slurm/mech.sbatch
+decodings: [nonthinking]
+personas: {select: file, path: configs/samples/mech150.txt}
+mech:
+  stages: [selfcheck, select, ablate, report]
+  seed: 20261124
+  observe_run: null
+  select_unit: layers
+  ks_layers: [2, 4, 8]
+  n_controls: 5
+  ablate_reference: no_persona

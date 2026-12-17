@@ -1,0 +1,12 @@
+# Experiment 3 (mechanism), step 1: observation. 27B or 35B-A3B on one H200: 150 personas x 6 tasks x 4 conditions,
+# then candidate and control sets. Output: $RUN_DIR/mech/. No generation; non-thinking readout.
+name: mech_observe
+sbatch: slurm/mech.sbatch
+decodings: [nonthinking]
+personas: {select: file, path: configs/samples/mech150.txt}
+mech:
+  stages: [selfcheck, observe, select]
+  seed: 20261124
+  ks_layers: [2, 4, 8]          # MLP layers ablated together (27B has 64)
+  ks_experts: [16, 64, 256]     # experts masked together (35B-A3B has 40 x 256)
+  n_controls: 5

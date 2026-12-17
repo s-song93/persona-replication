@@ -1,0 +1,14 @@
+# Experiment 2 (robustness) for 122B-A10B: 100 personas (a subset of robust300), 10 perturbations
+# x 1 seed, plus one repeat of the unperturbed prompt ("full"). The repeat is the noise
+# floor: in thinking mode two runs of the same prompt already disagree, and perturbation
+# effects on consistency are read against that. Decoding: the same preset as Experiment 1.
+name: robust_122b
+conditions: [full, remove_10, remove_30, remove_50, irrelevant_40, random_10, random_30,
+             flip_10, flip_30, reorder_blocks, reorder_items]
+perturb_seeds: [1]
+decodings: [thinking]
+personas: {select: file, path: configs/samples/robust100.txt}
+question_ids: null
+include_reasoning: false
+max_attempts: 2
+repair: true

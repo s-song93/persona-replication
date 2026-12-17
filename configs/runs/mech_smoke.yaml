@@ -1,0 +1,15 @@
+# Smoke test for Experiment 3 (mechanism): all stages on 4 personas with two persona blocks each. Run with 9B on
+# gpu_devel (checks loading, hooks, prefix cache, fla kernels, ablation):
+#   submit.py --model configs/models/9b.yaml --run configs/runs/mech_smoke.yaml --fallback devel
+name: mech_smoke
+sbatch: slurm/mech.sbatch
+decodings: [nonthinking]
+personas: {select: random, n: 4, seed: 1}
+mech:
+  stages: [selfcheck, observe, select, ablate, report]
+  seed: 20261124
+  max_blocks: 2
+  ks_layers: [2]
+  ks_experts: [8]
+  n_controls: 2
+  n_boot: 20

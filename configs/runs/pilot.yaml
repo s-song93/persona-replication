@@ -1,0 +1,12 @@
+# Decoding pilot: 50 personas, thinking vs non-thinking. The original runs added the
+# two controls with --set run.conditions=[full,none,demographics].
+# Decided the primary decoding mode from parse-failure rate, tokens per prompt,
+# throughput and accuracy (scripts/run_report.py + scripts/score_run.py).
+name: pilot
+conditions: [full]
+decodings: [{preset: thinking_t06, name: thinking}, nonthinking]
+personas: {select: random, n: 50, seed: 20261119}
+question_ids: null
+include_reasoning: false
+max_attempts: 2
+repair: true

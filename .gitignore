@@ -1,0 +1,53 @@
+# --- data: never in git (re-download from Hugging Face; verify with checksums/) ---
+Twin-2K-500/
+*.parquet
+*.csv
+*.xlsx
+*.docx
+*.pdf
+!checksums/*.sha256
+
+# --- results: they live in $TWIN_RESULTS_DIR on scratch, not in the repo ---
+results/
+*.jsonl
+*.pt
+*.safetensors
+*.npy
+*.npz
+
+# --- model / library caches and environments ---
+hf_cache/
+huggingface/
+.cache/
+.venv/
+venv/
+env/
+twin-env/
+conda-env/
+*.egg-info/
+build/
+dist/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# --- secrets and local config ---
+.env
+*.key
+*.pem
+vllm_api_key*
+
+# --- slurm logs and editor/OS junk ---
+slurm-*.out
+twin-download-*.out
+slurm-*.err
+logs/
+.DS_Store
+.vscode/
+.idea/
+*.swp

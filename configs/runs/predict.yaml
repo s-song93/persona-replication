@@ -1,0 +1,12 @@
+# Experiment 1 (accuracy): every persona, one prompt per persona with all
+# holdout questions, primary decoding mode, plus the no-persona and demographics-only
+# controls. Runs as one serve job per model; use `submit.py --array N` to split
+# the personas over N tasks if one job would exceed the 2-day limit.
+name: predict
+conditions: [full, none, demographics]   # persona modes (twin.prompts.PERSONA_MODES)
+decodings: [thinking]                    # presets in twin.runconfig.DECODING_PRESETS, or mappings
+personas: {select: all}
+question_ids: null                       # all holdout questions
+include_reasoning: false
+max_attempts: 2
+repair: true

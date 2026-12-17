@@ -1,0 +1,35 @@
+# Qwen3.5-35B-A3B (MoE, 256 experts top-8 + shared), BF16 (67 GiB), one H200.
+key: 35b_a3b
+hf_id: Qwen/Qwen3.5-35B-A3B
+revision: 2508b2437e382c605eb0fc52b83f5545960f6b4a   # the checkpoint used for the report
+served_name: qwen3.5-35b-a3b
+tp: 1
+max_model_len: 81920
+vllm_args: "--gpu-memory-utilization 0.90"
+workers: 48
+workers_control: 64
+slurm:
+  partition: gpu_h200
+  gpus: "h200:1"
+  cpus: 6               # gpu_h200 rejects more than 6 CPUs per GPU
+  mem: 150G
+  time: "1-23:00:00"
+fallbacks:
+  h100:
+    tp: 2
+    workers: 48
+    workers_control: 64
+    slurm: {partition: gpu_h100, gpus: "h100:2", cpus: 16}
+  b200:
+    workers: 48
+    workers_control: 64
+    slurm: {partition: gpu_b200, gpus: "b200:1", cpus: 8}
+  rtx6000:
+    tp: 2
+    workers: 48
+    workers_control: 64
+    slurm: {partition: gpu_rtx6000, gpus: "rtx_pro_6000_blackwell:2", cpus: 16}
+  fp8:        # precision confound; document it if used
+    hf_id: Qwen/Qwen3.5-35B-A3B-FP8
+    revision: null      # not used in the report, so not pinned
+    served_name: qwen3.5-35b-a3b-fp8

@@ -1,0 +1,14 @@
+# Smoke test on gpu_devel: two personas, both decoding modes, all three persona
+# modes. Checks that the server comes up, thinking is separated by the reasoning parser,
+# enable_thinking=false works, answers parse, and reports prompt token counts.
+# Submit with:
+#   python scripts/submit.py --model configs/models/9b.yaml --run configs/runs/smoke.yaml --fallback devel
+name: smoke
+conditions: [full, none, demographics]
+decodings: [thinking, nonthinking]
+personas: {select: random, n: 2, seed: 0}
+question_ids: null
+include_reasoning: false
+workers: 4          # fixed here; other runs take the model's workers / workers_control
+max_attempts: 2
+repair: true

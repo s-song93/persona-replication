@@ -1,0 +1,15 @@
+# Experiment 3 (mechanism), step 2: activation patching with the no-persona outputs (27B). The candidate and
+# control MLP layers get their own output for the same question without a persona, at the
+# question and answer tokens, so the ablation removes the persona's whole effect on them
+# (mech_ablate.yaml uses the own-persona mean, which keeps what all personas share).
+#   submit.py --model configs/models/27b.yaml --run configs/runs/mech_ablate_none.yaml \
+#     --set run.mech.observe_run=<mech_observe run name>
+name: mech_ablate_none
+sbatch: slurm/mech.sbatch
+decodings: [nonthinking]
+personas: {select: file, path: configs/samples/mech150.txt}
+mech:
+  stages: [ablate, report]
+  seed: 20261124
+  observe_run: null
+  ablate_reference: no_persona

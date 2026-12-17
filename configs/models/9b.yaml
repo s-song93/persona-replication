@@ -1,0 +1,35 @@
+# Qwen3.5-9B (dense), BF16 (18 GiB), one H100. An L40S holds only about 11 full-persona
+# thinking requests at once and would need about 60 h for the prediction run; use --array 4 there.
+key: 9b
+hf_id: Qwen/Qwen3.5-9B
+revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a   # the checkpoint used for the report
+served_name: qwen3.5-9b
+tp: 1
+max_model_len: 81920
+vllm_args: "--gpu-memory-utilization 0.90"
+workers: 28             # concurrent requests, full or perturbed persona (see runconfig)
+workers_control: 48     # none / demographics prompts are a quarter of the length
+slurm:
+  partition: gpu_h100
+  gpus: "h100:1"
+  cpus: 8
+  mem: 64G
+  time: "1-23:00:00"
+fallbacks:
+  devel:      # smoke tests: gpu_devel allows 12 CPUs, 2 GPUs and one submitted job per user, 6 h
+    workers: 4
+    workers_control: 4
+    slurm: {partition: gpu_devel, gpus: 1, cpus: 8, mem: 64G, time: "02:00:00"}
+  devel_tp2:  # checks that the architecture runs split over two GPUs before 122B needs four
+    tp: 2
+    workers: 4
+    workers_control: 4
+    slurm: {partition: gpu_devel, gpus: "rtx_5000_ada:2", cpus: 8, mem: 96G, time: "02:00:00"}
+  l40s:
+    workers: 12
+    workers_control: 24
+    slurm: {partition: gpu, gpus: "l40s:1"}
+  a40:
+    workers: 12
+    workers_control: 24
+    slurm: {partition: gpu, gpus: "a40:1"}

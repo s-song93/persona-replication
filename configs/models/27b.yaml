@@ -1,0 +1,32 @@
+# Qwen3.5-27B (dense), BF16 (52 GiB), one H200 per server. Prediction: --array 2,
+# robustness: --array 3. One H100 holds only about 5 full-persona requests, so the H100
+# fallback uses two per server.
+key: 27b
+hf_id: Qwen/Qwen3.5-27B
+revision: 81a287ca484a5e71148f5beb7f367bb5286d70f9   # the checkpoint used for the report
+served_name: qwen3.5-27b
+tp: 1
+max_model_len: 81920
+vllm_args: "--gpu-memory-utilization 0.90"
+workers: 20
+workers_control: 40
+slurm:
+  partition: gpu_h200
+  gpus: "h200:1"
+  cpus: 6               # gpu_h200 rejects more than 6 CPUs per GPU
+  mem: 120G
+  time: "1-23:00:00"
+fallbacks:
+  h100:
+    tp: 2
+    workers: 24
+    workers_control: 48
+    slurm: {partition: gpu_h100, gpus: "h100:2", cpus: 16}
+  b200:
+    workers: 28
+    workers_control: 48
+    slurm: {partition: gpu_b200, gpus: "b200:1", cpus: 8}
+  fp8:        # precision confound; document it if used
+    hf_id: Qwen/Qwen3.5-27B-FP8
+    revision: null      # not used in the report, so not pinned
+    served_name: qwen3.5-27b-fp8

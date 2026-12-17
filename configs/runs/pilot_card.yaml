@@ -1,0 +1,13 @@
+# Last decoding check: the Qwen3.5 card's general-task thinking settings (T=1.0, presence penalty 1.5),
+# which ended the 9B repetition loops in pilot_loops, on the models that have not used them.
+# Same 50 personas and prompts as the pilots, full persona only. Run on 27B (compare with its
+# pilot) and on 35B-A3B (first run of that model).
+name: pilot_card
+conditions: [full]
+decodings:
+  - {preset: thinking, name: card}      # this setting became the `thinking` preset
+personas: {select: random, n: 50, seed: 20261119}
+question_ids: null
+include_reasoning: false
+max_attempts: 2
+repair: true

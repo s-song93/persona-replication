@@ -1,0 +1,14 @@
+# Experiment 2 (robustness) for 9B / 27B / 35B-A3B: 300 stratified personas, 10 perturbations
+# x 2 seeds, plus one repeat of the unperturbed prompt ("full"). The repeat is the noise
+# floor: in thinking mode two runs of the same prompt already disagree, and perturbation
+# effects on consistency are read against that. Decoding: the same preset as Experiment 1.
+name: robust
+conditions: [full, remove_10, remove_30, remove_50, irrelevant_40, random_10, random_30,
+             flip_10, flip_30, reorder_blocks, reorder_items]
+perturb_seeds: [1, 2]
+decodings: [thinking]
+personas: {select: file, path: configs/samples/robust300.txt}
+question_ids: null
+include_reasoning: false
+max_attempts: 2
+repair: true
