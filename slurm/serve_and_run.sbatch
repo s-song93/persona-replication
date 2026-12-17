@@ -26,6 +26,16 @@ conda activate "$CONDA_ENV" 2>/dev/null || source activate "$CONDA_ENV"
 : "${TWIN_HF_HOME:?export TWIN_HF_HOME=<scratch>/persona/hf_cache (scripts/setup_env.sh writes it to ~/.bashrc)}"
 export HF_HOME="$TWIN_HF_HOME"          # job-local only; other projects keep their own HF cache
 : "${TWIN_DATA_DIR:?export TWIN_DATA_DIR=<scratch>/persona/data/Twin-2K-500 (scripts/setup_env.sh)}"
+# FlashInfer (used by vLLM for sampling) compiles GPU code once and keeps the build files, by default in
+# ~/.cache, without noting which environment they belong to. After an environment is rebuilt in another
+# place, those files still point to the old one and the server fails with "Ninja build failed". So keep
+# one build folder per environment, inside the project's scratch folder.
+if [[ -z "${FLASHINFER_WORKSPACE_BASE:-}" ]]; then
+  ENV_ID="$(python -c 'import sys; print(sys.prefix)' | cksum | cut -d' ' -f1)"
+  export FLASHINFER_WORKSPACE_BASE="$(dirname "$TWIN_HF_HOME")/flashinfer/$ENV_ID"
+fi
+mkdir -p "$FLASHINFER_WORKSPACE_BASE"
+echo "FlashInfer build folder: $FLASHINFER_WORKSPACE_BASE"
 export HF_HUB_OFFLINE=1                 # weights come from the cache filled by slurm/download.sbatch
 export PYTHONPATH="$RUN_DIR/code/src"
 export PYTHONUNBUFFERED=1

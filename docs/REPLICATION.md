@@ -428,6 +428,7 @@ All reference tables are in [RESULTS.md](RESULTS.md), together with how close a 
 | The job stops at the GPU check | That node has a broken GPU. Run `python scripts/submit.py --resume <name> --sbatch-arg=--exclude=<node>` |
 | The job hit its time limit | `python scripts/submit.py --resume <name>` |
 | `vllm exited before becoming healthy` | The end of the Slurm log lists the error lines; the full log is `vllm*.log` in the run folder. After fixing the cause, use `--resume <name>` |
+| `conda: command not found` near the top of a job log | Harmless. It can appear when `miniconda` was loaded in the shell you submitted from. Check `versions.json` in the run folder if you want to be sure that the right environment was used |
 | `selfcheck` stops an Experiment 3 run | Compare `versions.json` in the run folder with the versions in step 3 |
 | Model files are missing after a few weeks | The 30-day purge removed them. Run the download job again |
 
